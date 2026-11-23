@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WrittenOnTheWallII.GraphConjecture213.conjecture213",
+    "WrittenOnTheWallII.GraphConjecture213.conjecture213.variants.literal"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

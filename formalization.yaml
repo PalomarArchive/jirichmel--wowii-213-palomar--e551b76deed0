@@ -1,0 +1,234 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "WOWII Conjecture 213 holds (a Hamiltonian path)"
+  description: >-
+    Conjecture 213 of DeLaViña's Written on the Wall II (Graffiti.pc) says that a simple
+    connected graph G on n > 1 vertices has a Hamiltonian path if
+    2 + lm(Ḡ) ≤ γ₂(Ḡ), where Ḡ is the complement of G, lm(Ḡ) the lower median of the
+    degree sequence of Ḡ and γ₂(Ḡ) the 2-domination number of Ḡ. The package proves the
+    conjecture as stated, with no hypothesis beyond the source's. The main theorem reads
+    the lower median as the middle term d_{⌈n/2⌉} of the degree sequence (d_{n/2} for even
+    n, the median d_{(n+1)/2} for odd n). For odd n the catalogue's definition 68 names
+    the term d_{(n+1)/2+1}, which is not the middle term; that literal reading is proved
+    as a variant theorem, which follows from the main one because the literal term is
+    never smaller.
+  authors:
+    - "Jiří Chmel"
+  responsible_maintainers:
+    - "Jiří Chmel"
+  license: "Apache-2.0"
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C45"
+    - "05C69"
+    - "05C07"
+
+sources:
+  - title: "A proof of Conjecture 213 of Written on the Wall II (preprint, version 1)"
+    authors:
+      - "Jiří Chmel"
+    id: "https://github.com/jirichmel/wowii-213-proof/tree/0b2e2b734a74c13cccdbf3128f94edbfb86be44b"
+    type: "paper"
+    location: "Theorem 1 (the main theorem)"
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: >-
+      Preprint posted on 22 November 2026 (version 1, at the commit above). It proves the
+      conjecture by hand and includes a Lean formalization of the proof. The preprint's
+      author is the author of this package. The preprint itself says that it was posted
+      before its author's own full review of the proofs and that it has had no external
+      peer review.
+  - title: "Written on the Wall II (Conjectures of Graffiti.pc)"
+    authors:
+      - "Ermelinda DeLaViña"
+    id: "http://cms.dt.uh.edu/faculty/delavinae/research/wowII/"
+    type: "web discussion"
+    location: "Conjecture 213; definitions 31 (complement), 68 (median of the degree sequence, lower and upper), 85 (Hamiltonian path) and 90 (2-domination number)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      States the conjecture (entry dated 12 January 2006). In the latest states of the
+      catalogue that the preprint could see (Internet Archive captures of 23 and 26 July
+      2026), the entry is marked open. The catalogue's author has not been contacted.
+
+related_formalizations:
+  - title: "Lean supplement of the preprint (supplement/lean, library LeanWowii)"
+    authors:
+      - "Jiří Chmel"
+    id: "https://github.com/jirichmel/wowii-213-proof/tree/0b2e2b734a74c13cccdbf3128f94edbfb86be44b/supplement/lean"
+    relationship: "builds-on"
+    note: >-
+      The Solution copies verbatim the files Defs, Selection, Structure, CaseJ, Theorem1,
+      Closure, Monotone and Main of LeanWowii/W213/, each from its namespace W213 line to
+      its end, with every name moved under the prefix Palomar213, because those files do
+      not use Lean's module system. The supplement was built with Lean v4.37.0-rc1 and a
+      later Mathlib commit; the copied parts build unchanged on this package's Lean v4.35.0
+      and Mathlib v4.35.0. Bridge lemmas in the Solution relate the Challenge's definitions
+      to the supplement's: the 2-domination numbers and the Hamiltonian paths agree, the
+      Challenge's lower median (the middle term) equals the supplement's for every finite
+      graph, and the Challenge's literal lower median equals it for even n and is at least
+      it for every n (the two differ on the path with three vertices).
+  - title: "google-deepmind/formal-conjectures pull request #7320 (WOWII Conjecture 396)"
+    id: "https://github.com/google-deepmind/formal-conjectures/pull/7320"
+    relationship: "builds-on"
+    note: >-
+      The Challenge copies IsTwoDominating and twoDominationNumber verbatim from this open
+      pull request, at its head commit adb67e65958b.
+
+status:
+  scope: >-
+    The selected theorems are WrittenOnTheWallII.GraphConjecture213.conjecture213, the
+    conjecture as stated in the catalogue with the lower median read as the middle term
+    d_{⌈n/2⌉}, and WrittenOnTheWallII.GraphConjecture213.conjecture213.variants.literal,
+    the same with the catalogue's definition 68 read literally (d_{(n+1)/2+1} for odd n).
+    The Challenge's definitions and statements are those of a Formal Conjectures file
+    (FormalConjectures/WrittenOnTheWallII/GraphConjecture213.lean) written for a later pull
+    request to google-deepmind/formal-conjectures, less its attributes and sanity checks;
+    that file is not public yet. The Solution proves the main theorem from the preprint's
+    Lean proof, whose statement reads the lower median as d_{⌈n/2⌉}, the same term as the
+    Challenge's lower median; the bridge lemma statement_iff_conjecture213Statement shows
+    that the two statements are equivalent. It proves the variant from the main theorem,
+    since the literal term is never smaller. The preprint's computer checks and searches
+    are not part of this package.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "WrittenOnTheWallII.GraphConjecture213.conjecture213"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "WrittenOnTheWallII.GraphConjecture213.conjecture213.variants.literal"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "claude-opus-5-5"
+      framework: "Claude Code"
+      tool_setup: >-
+        The preprint (20 to 22 November 2026): Claude Opus 5.5 agents in Claude Code
+        (Anthropic) searched for counterexamples, found the proof, wrote the programs, the
+        Lean formalization and the text, under the direction of Jiří Chmel. The graph
+        generator of some search and check programs (search-A and cdom.c in the preprint's
+        supplement) comes from a library written in the same project on 19 November 2026 by
+        Claude Fable 5.2, another Anthropic model. Further Claude agents, writing programs
+        of their own, refereed the proof by hand, re-checked its
+        finite consequences, audited the formal statement against the catalogue's
+        definitions and checked the references against primary sources.
+    - method: "agent"
+      models:
+        - "claude-opus-5-5"
+      framework: "Claude Code"
+      tool_setup: >-
+        This package (23 November 2026): Claude Opus 5.5 agents in Claude Code wrote the
+        Formal Conjectures statement, cut the Challenge from it, copied the proof from the
+        preprint's Lean supplement into a Solution that uses the module system, wrote the
+        bridge lemmas and this metadata, and, after a translation review, changed the main
+        theorem to the intended reading of definition 68 and kept the literal reading as a
+        variant theorem, under the direction of Jiří Chmel.
+  notes: >-
+    AI assistance was material throughout: the counterexample searches, the proof, the
+    paper and the Lean formalization were produced by Claude Opus 5.5 agents in Claude Code
+    (Anthropic). Jiří Chmel directed the work (chose the problem and the lines of work, set
+    the working rules, and decided what to write up and publish), is the human author and
+    maintainer, and takes responsibility for the work. No AI system is listed as an author.
+
+fidelity:
+  divergences: >-
+    No hypothesis is added to the catalogue's statement. Readings chosen: (1) The catalogue
+    draws an overline on the G after "degree sequence of" and on the G inside γ₂( ), and on
+    no other G (raw HTML of the Internet Archive capture of 26 July 2026); both are read as
+    the complement (definition 31), Gᶜ in Lean. (2) For odd n, definition 68 says
+    that the lower median is the median, and it names as the median the term
+    d_{(n+1)/2+1}, which is not the middle of the sequence d_1 ≤ … ≤ d_n. The main theorem
+    conjecture213 reads this as a slip and uses the middle term d_{(n+1)/2}, the median in
+    the usual statistical sense (lowerMedianDegree: d_{⌈n/2⌉}, that is d_{n/2} for even n,
+    as definition 68 says, and d_{(n+1)/2} for odd n). DeLaViña, Larson, Pepper and
+    Waller, Graffiti.pc on the 2-domination number of a graph, Congr. Numer. 203 (2010)
+    15–32, define the upper median for an odd number of vertices as the (statistical)
+    median, the middle term (p. 14 of the version at
+    https://www.uhd.edu/documents/academics/sciences/gpcon2-dominmay17.pdf); by definition
+    68 the lower and upper medians coincide when n is odd, and the preprint uses d_{⌈n/2⌉}. The literal reading (lowerMedianDegreeLiteral: d_{n/2} for
+    even n, d_{(n+1)/2+1} for odd n) is proved as the variant theorem
+    conjecture213.variants.literal. The literal term is never smaller than the middle term
+    (Solution: lowerMedianDegree_le_lowerMedianDegreeLiteral), so the literal hypothesis is
+    the stronger one and the variant follows from the main theorem; the two readings
+    differ on some connected graphs with n = 7.
+    (3) Definition 90 says that a vertex outside a 2-dominating set D is "adjacent to 2
+    vertices" of D; this is read as at least two, the standard meaning (IsTwoDominating).
+    (4) Definition 85, "two vertices with a path between them which visits each vertex of
+    the graph exactly once", is read as a walk p between two vertices with
+    p.IsHamiltonian (Mathlib). (5) "Simple" is built into Mathlib's SimpleGraph; n is the
+    number of vertices, Fintype.card V.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 agents in Claude Code, separate from the agents that wrote the work"
+  notes: >-
+    Checks so far. The Lean kernel accepts the proof (Lean v4.35.0, Mathlib v4.35.0 at commit
+    56a005855ea1), and #print axioms of both selected theorems shows only propext,
+    Classical.choice and Quot.sound. A translation audit by an AI agent, with programs of
+    its own, compared a model of the catalogue's statement with a transcription of the
+    Challenge on all labelled graphs with at most 6 vertices and 400 random graphs with 7
+    to 10 vertices (no mismatch), compared Lean's evaluation of the lower median with an
+    independent program (1098 cases, no mismatch), and ran negative controls. That audit
+    was made when the Challenge had only the literal reading; after the change to the
+    intended reading, Lean's evaluation of both lower medians was compared again with an
+    independent program on the same 1098 cases (no mismatch; the readings differ in 726 of
+    them), and the identity of the Solution's two theorem types with the Challenge's was
+    checked by rfl and by comparing the two environments. Before all this,
+    the preprint's hand proof was refereed by Claude agents writing programs of their own,
+    which also re-checked its finite consequences and audited the preprint's formal
+    statement. No human referee has reviewed the preprint or this package yet, and there
+    has been no external peer review.
+
+alignment:
+  namespace: "WrittenOnTheWallII.GraphConjecture213"
+  statements:
+    - source: >-
+        Written on the Wall II, Conjecture 213: if G is a simple connected graph with
+        n > 1 such that 2 + the lower median of the degree sequence of Ḡ ≤ γ₂(Ḡ), then G
+        has a Hamiltonian path.
+      lean: "WrittenOnTheWallII.GraphConjecture213.conjecture213"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        The statement as given, with the lower median read as the middle term d_{⌈n/2⌉}
+        and the other readings listed under fidelity.divergences. The bridge lemmas in
+        Solution.lean relate the Challenge's definitions to those of the preprint's Lean
+        supplement.
+    - source: >-
+        Written on the Wall II, Conjecture 213, with definition 68 read literally: the
+        lower median of a degree sequence d_1 ≤ … ≤ d_n is d_{n/2} for even n and
+        d_{(n+1)/2+1} for odd n.
+      lean: "WrittenOnTheWallII.GraphConjecture213.conjecture213.variants.literal"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        The literal reading of definition 68, proved from conjecture213, because the
+        literal term is never smaller than the middle term.
+
+acknowledgements: >-
+  Mathlib. IsTwoDominating and twoDominationNumber come from Formal Conjectures pull
+  request #7320.
